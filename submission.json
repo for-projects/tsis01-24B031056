@@ -1,11 +1,11 @@
 {
-  "student_id": "",
-  "full_name": "",
-  "group": "",
+  "student_id": "24B031056",
+  "full_name": "Lesbay Bolatkhan",
+  "group": "Tue, 13 - 16",
   "site_url": "https://",
   "repo_url": "https://github.com/",
   "release_tag": "v1.0",
-  "vibe_platform": "",
+  "vibe_platform": "Claude Code",
   "vibe_project_url": "",
   "languages": [
     "kk",
@@ -13,5 +13,8 @@
     "en"
   ],
   "has_auth": false,
-  "known_limitations": []
+  "known_limitations": [
+    "Contact form has no server-side delivery: it opens the visitor's own mail app (InfinityFree free plan has no outgoing mail).",
+    "Content is rendered by JavaScript; with JavaScript disabled only a short notice is shown."
+  ]
 }
