@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">Personal website</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Content dictionaries first, then the engine that renders them. -->
+  <script src="js/lang/kk.js" defer></script>
+  <script src="js/lang/ru.js" defer></script>
+  <script src="js/lang/en.js" defer></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#intro" data-i18n="intro.name">Personal website</a>
+
+      <nav class="site-nav" id="site-nav" data-i18n-attr="aria-label:ui.navLabel" aria-label="Main">
+        <ul>
+          <li><a href="#education" data-i18n="nav.education">Education</a></li>
+          <li><a href="#subjects" data-i18n="nav.subjects">Subjects</a></li>
+          <li><a href="#activities" data-i18n="nav.activities">Activities</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="#plans" data-i18n="nav.plans">Plans</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-tools">
+        <div class="lang-switch" role="group" data-i18n-attr="aria-label:ui.langLabel" aria-label="Language">
+          <button type="button" data-testid="lang-kk" data-lang="kk" lang="kk" aria-label="Қазақша">KK</button>
+          <button type="button" data-testid="lang-ru" data-lang="ru" lang="ru" aria-label="Русский">RU</button>
+          <button type="button" data-testid="lang-en" data-lang="en" lang="en" aria-label="English">EN</button>
+        </div>
+        <button type="button" class="menu-toggle" data-testid="menu" aria-controls="site-nav" aria-expanded="false"
+                data-i18n-attr="aria-label:ui.menu" aria-label="Menu">
+          <span class="menu-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <noscript>
+      <p class="noscript">This site needs JavaScript to show its content in Kazakh, Russian or English. /
+        Сайт мазмұнын көрсету үшін JavaScript қажет. / Для отображения содержимого нужен JavaScript.</p>
+    </noscript>
+
+    <section class="hero" id="intro" data-section="intro" aria-labelledby="intro-title">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow" data-i18n="intro.greeting"></p>
+          <h1 id="intro-title" data-i18n="intro.name"></h1>
+          <p class="lead" data-i18n="intro.tagline"></p>
+          <p data-i18n="intro.text"></p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects" data-i18n="intro.ctaProjects"></a>
+            <a class="btn" href="#contact" data-i18n="intro.ctaContact"></a>
+          </div>
+        </div>
+        <img class="hero-avatar" src="assets/avatar.svg" width="220" height="220"
+             data-i18n-attr="alt:intro.avatarAlt" alt="">
+      </div>
+    </section>
+
+    <section id="education" data-section="education" aria-labelledby="education-title">
+      <div class="container">
+        <h2 id="education-title" data-i18n="education.title"></h2>
+        <ol class="timeline" data-render="education.items"></ol>
+      </div>
+    </section>
+
+    <section id="subjects" data-section="subjects" aria-labelledby="subjects-title">
+      <div class="container">
+        <h2 id="subjects-title" data-i18n="subjects.title"></h2>
+        <p class="section-intro" data-i18n="subjects.intro"></p>
+        <ul class="card-grid" data-render="subjects.items"></ul>
+      </div>
+    </section>
+
+    <section id="activities" data-section="activities" aria-labelledby="activities-title">
+      <div class="container">
+        <h2 id="activities-title" data-i18n="activities.title"></h2>
+        <div class="columns">
+          <div>
+            <h3 data-i18n="activities.hobbiesTitle"></h3>
+            <ul class="tag-list" data-render="activities.hobbies"></ul>
+          </div>
+          <div>
+            <h3 data-i18n="activities.achievementsTitle"></h3>
+            <ul class="plain-list" data-render="activities.achievements"></ul>
+          </div>
+          <div>
+            <h3 data-i18n="activities.extraTitle"></h3>
+            <ul class="plain-list" data-render="activities.extra"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" data-section="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <h2 id="projects-title" data-i18n="projects.title"></h2>
+        <ul class="card-grid" data-render="projects.items"></ul>
+      </div>
+    </section>
+
+    <section id="plans" data-section="plans" aria-labelledby="plans-title">
+      <div class="container">
+        <h2 id="plans-title" data-i18n="plans.title"></h2>
+        <ul class="plain-list" data-render="plans.items"></ul>
+      </div>
+    </section>
+
+    <section id="contact" data-section="contact" aria-labelledby="contact-title">
+      <div class="container narrow">
+        <h2 id="contact-title" data-i18n="contact.title"></h2>
+        <p data-i18n="contact.intro"></p>
+        <ul class="link-list" data-render="contact.links"></ul>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="field">
+            <label for="cf-name" data-i18n="form.name"></label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="80" required
+                   aria-describedby="cf-name-error">
+            <p class="error" id="cf-name-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="cf-email" data-i18n="form.email"></label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="120" required
+                   aria-describedby="cf-email-error">
+            <p class="error" id="cf-email-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="cf-message" data-i18n="form.message"></label>
+            <textarea id="cf-message" name="message" rows="5" maxlength="2000" required
+                      aria-describedby="cf-message-error"></textarea>
+            <p class="error" id="cf-message-error" aria-live="polite"></p>
+          </div>
+          <button type="submit" class="btn btn-primary" data-i18n="form.submit"></button>
+          <p class="form-note" data-i18n="form.note"></p>
+          <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="privacy" data-section="privacy" aria-labelledby="privacy-title">
+      <div class="container narrow">
+        <h2 id="privacy-title" data-i18n="privacy.title"></h2>
+        <p data-i18n="privacy.text"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><span data-i18n="intro.name"></span> · <span id="year"></span></p>
+      <p><a href="#privacy" data-i18n="nav.privacy">Privacy</a> · <a href="#intro" data-i18n="ui.toTop">Back to top</a></p>
+    </div>
+  </footer>
+</body>
+</html>
