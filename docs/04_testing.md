@@ -43,8 +43,8 @@ console.assert(document.documentElement.scrollWidth <= document.documentElement.
 
 ## Manual user testing
 
-Done on 2026-12-06 by **one other person** (a friend; their name and email are left out of the public repository to protect their
-privacy) on **their own Android phone**, on the hosted HTTPS site, without help from me. They sent me screenshots of every step.
+Done on 2026-12-06 by **one other person** (a friend; their email address is left out of the public repository to protect their
+privacy — only the first name they typed into the test form is visible in the screenshots) on **their own Android phone**, on the hosted HTTPS site, without help from me. They sent me screenshots of every step.
 
 | # | Task | Result | Observation |
 | --- | --- | --- | --- |
