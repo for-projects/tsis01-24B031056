@@ -3,7 +3,7 @@ id: 5
 date: 2026-12-06
 tool: Claude Code (Claude desktop app, Code tab)
 model: Claude Opus 5.5 (claude-opus-5-5)
-stage: testing
+stage: testing and debugging
 ---
 ## Prompt summary
 
