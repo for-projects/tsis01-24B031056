@@ -1,10 +1,10 @@
 # Testing, security and quality
 
 All tests with steps, expected/actual results and evidence are in [`tests.csv`](tests.csv). Every acceptance criterion
-AC-01…AC-12 from `requirements.csv` has at least one test. Status on 2026-12-06: **18 tests executed locally, 18 PASS**
+AC-01…AC-12 from `requirements.csv` has at least one test. Status on 2026-12-06: **24 tests executed (18 local, 6 on the hosted HTTPS site), 24 PASS**
 (one test, T-17, failed on its first run because of a mistake in the test itself; see Defects).
 
-Tests still to run (added to `tests.csv` only when they are actually executed): checks on the deployed HTTPS site,
+Tests still to run (added to `tests.csv` only when they are actually executed):
 manual test with another person, Firefox and a real phone.
 
 ## Automated checks
