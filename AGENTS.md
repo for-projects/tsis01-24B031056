@@ -20,7 +20,9 @@ Out of scope: login, database, server-side mail, analytics, third-party trackers
 ## Conventions
 
 - **Content is separate from presentation.** All visible text lives in `src/js/lang/{kk,ru,en}.js`;
-  `index.html` only holds structure with `data-i18n`, `data-i18n-attr` and `data-render` hooks.
+  `index.html` holds structure with `data-i18n`, `data-i18n-attr` and `data-render` hooks; its static text is
+  the Kazakh default (title, meta, headings, alt) so the page is meaningful before or without JavaScript —
+  keep it in sync with `kk.js` when Kazakh text changes.
 - The three dictionaries must have exactly the same keys. Never leave a key untranslated.
 - Required markers for the automated grader must not be removed or renamed:
   `data-testid="lang-kk|lang-ru|lang-en"`, `data-testid="menu"`,
