@@ -49,6 +49,8 @@ docs/                 requirements, privacy, design, testing, AI review, deploym
   evidence/           screenshots, initial prompt and first output
 ai/                   exchange-01.md … AI exchanges with exact prompts and responses
 submission/           files for grading (report, source links, AI evidence, demo, presentation)
+tools/                build-docs.js (01_Report.pdf, 03_AI_Evidence.pdf from docs/ and ai/),
+                      build-presentation.js (05_presentation.pptx); need Node with marked / pptxgenjs and Microsoft Edge
 AGENTS.md             instructions for AI agents working on this repository
 LICENSES.md           sources and licenses of reused items
 submission.json       submission metadata
