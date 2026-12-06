@@ -105,7 +105,8 @@ readers pronounce it correctly. All files are UTF-8 and the page declares `<meta
 - **Chosen because:** the InfinityFree free plan does not send email; a third-party form service would send visitors'
   data to another company and need an account and keys; `mailto:` keeps the site with no data collection.
 - **Trade-off:** it only works if the visitor has a mail app or webmail handler set up; the form text says so, and the
-  email address is also shown as a plain link as a fallback.
+  email address is also shown as a plain link as a fallback. Because the mail app sends from the visitor's real
+  address, the form asks only for a name and a message (the email field was removed after the manual test, D-05).
 
 ### D-04 — Initials avatar instead of a personal photo
 

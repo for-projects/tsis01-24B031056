@@ -1,11 +1,10 @@
 # Testing, security and quality
 
 All tests with steps, expected/actual results and evidence are in [`tests.csv`](tests.csv). Every acceptance criterion
-AC-01…AC-12 from `requirements.csv` has at least one test. Status on 2026-12-06: **24 tests executed (18 local, 6 on the hosted HTTPS site), 24 PASS**
+AC-01…AC-12 from `requirements.csv` has at least one test. Status on 2026-12-06: **26 tests executed (19 local, 6 on the hosted HTTPS site, 1 manual by another person), 26 PASS**
 (one test, T-17, failed on its first run because of a mistake in the test itself; see Defects).
 
-Tests still to run (added to `tests.csv` only when they are actually executed):
-manual test with another person, Firefox and a real phone.
+Not tested yet: Firefox, and Safari on iOS (the manual test used an Android phone).
 
 ## Automated checks
 
@@ -44,10 +43,21 @@ console.assert(document.documentElement.scrollWidth <= document.documentElement.
 
 ## Manual user testing
 
-Not done yet — it needs another person and the deployed site. Plan: one person opens the public HTTPS URL on their
-own phone and does five tasks without help: (1) switch to Russian and back to Kazakh, (2) find which school I
-finished, (3) open one project on GitHub, (4) send me a test message through the form, (5) find what the site does
-not publish. I record what they did, where they hesitated and what I changed. The result will be added here and to `tests.csv`.
+Done on 2026-12-06 by **one other person** (a friend; their name and email are left out of the public repository to protect their
+privacy) on **their own Android phone**, on the hosted HTTPS site, without help from me. They sent me screenshots of every step.
+
+| # | Task | Result | Observation |
+| --- | --- | --- | --- |
+| 1 | Switch to Russian and back to Kazakh | Done | KK / RU buttons worked; Kazakh letters correct on the phone |
+| 2 | Find which school I finished | Done | Found "IQanat High School of Burabay, 2024" in Education |
+| 3 | Open one project on GitHub | Done | Opened the Pomodoro folder on github.com (new tab) |
+| 4 | Send me a test message through the form | Done | Gmail opened with my address, subject "Сообщение с сайта — <name>" and their text; the email arrived. **They typed a fake address (`qwerty@gmail.com`) in the form's Email field, but the email was sent from their real Gmail account** |
+| 5 | Find what the site does not publish | Done | Read the Privacy section (phone, address, grades, documents not published) |
+
+What changed because of it: task 4 showed that the form's Email field is useless and misleading with a `mailto:` form —
+the address cannot be verified and the reply goes to the account the mail app sends from anyway. The field was removed
+(defect D-05, commit "Remove redundant email field from contact form after manual test"), see `ai/exchange-06.md`.
+Screenshots of the test (without their email address) are in `docs/evidence/manual-test/`.
 
 ## Defects and corrections
 
@@ -56,6 +66,7 @@ not publish. I record what they did, where they hesitated and what I changed. Th
 | D-01 | my test at 800 px (T-18) | After adding Privacy to the header (R-02), Russian nav words broke in the middle ("Образован-ие") between 860 and ~1100 px | Switch to the menu button below 1100 px; `white-space: nowrap` on nav links | `defect-d01-nav-wrap-800px.jpg` → `t18-d01-fixed-800px.jpg` |
 | D-02 | test run 1 (T-17) | The test expected Kazakh text while the page was in English — the defect was in the test, not the site | Test now switches to Kazakh first; run 2 PASS | `automated-local-2026-12-06.json` |
 | D-03 | agentic review | Missing title/alt/meta before JS, low contrast, focus loss, missing Privacy link, unchecked mailto length | Fixed as R-01…R-09 | `05_ai_review.md` |
+| D-05 | manual test (T-25) | The Email field accepted an unverifiable address; the real sender is the mail-app account | Field removed; name + message only (T-26) | `ai/exchange-06.md` |
 | D-04 | my own reading | First design doc claimed the wireframes came before the prototype | Corrected to an honest statement | `03_design.md`, `ai/exchange-03.md` |
 
 ## HTTPS, input validation, secrets, authentication, failure handling, backup
@@ -64,7 +75,7 @@ not publish. I record what they did, where they hesitated and what I changed. Th
   proxy). All asset URLs are relative; the only absolute URLs are `https://github.com/…` and `mailto:` — checked by T-13.
   Security headers (CSP `default-src 'self'`, nosniff, Referrer-Policy, X-Frame-Options) are set if the host allows
   `mod_headers`; HSTS deliberately not set (R-09). To be checked on the deployed site.
-- **Input validation:** the form validates name (≥ 2 chars), email (pattern) and message (≥ 10 chars) with `maxlength`
+- **Input validation:** the form validates name (≥ 2 chars) and message (≥ 10 chars) with `maxlength`
   limits, messages in the current language and `aria-invalid`; nothing is sent to a server. All content is inserted with
   `textContent`, never `innerHTML`, and `safeLink` only renders `https:` and `mailto:` links, so no script injection is
   possible through the dictionaries. `?lang=` is checked against an allowlist.

@@ -43,7 +43,7 @@
   <!-- contact + privacy -->
   <rect x="20" y="1060" width="960" height="80" class="b"/>
   <text x="44" y="1088" class="h">Contact</text><text x="140" y="1088" class="t">email · GitHub</text>
-  <text x="44" y="1118" class="t">[Name] [Email] [Message] (Prepare email) — errors under each field</text>
+  <text x="44" y="1118" class="t">[Name] [Message] (Prepare email) — errors under each field</text>
   <text x="600" y="1118" class="t">Privacy statement below</text>
   <rect x="20" y="1150" width="960" height="24" class="f"/><text x="36" y="1167" class="s">footer: name · year · Privacy · Back to top</text>
 </svg>

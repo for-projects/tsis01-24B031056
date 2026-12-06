@@ -18,17 +18,17 @@ needs testing.
 
 ## What I verified
 
-I did not want to trust the AI's claims without evidence. I recomputed the colour contrast ratios myself, read the raw
+I recomputed the colour contrast ratios myself, read the raw
 HTML before and after the fixes, and ran 18 tests locally at 1280, 800 and 375 px and with the keyboard only. One test
 failed because the test itself was wrong, and I recorded that instead of hiding it. After uploading to InfinityFree I ran
 six more checks on the real HTTPS site: every file loads, the three languages and Kazakh letters display correctly,
 the security headers are actually sent by the free host, the custom 404 page works and the phone layout has no
-horizontal scroll. I also searched the whole git history for the phone number and for secrets.
+horizontal scroll. A friend then tested the hosted site on their own phone: all five tasks worked, but they typed a fake
+address into the form while the email came from their real account, so I removed the useless email field.
 
 I also corrected the AI where it was wrong or too confident: it suggested HSTS, which is risky when the certificate
 belongs to the host; it suggested a shorter message limit when checking the URL length was the real fix; and it
-proposed a refactoring that was too heavy for a two-project site. Once the assistant itself wrote that the wireframes
-came before the prototype, which was not true, and we changed it.
+proposed a refactoring that was too heavy for a two-project site.
 
 ## Remaining limitations
 
@@ -37,7 +37,7 @@ came before the prototype, which was not true, and we changed it.
 - InfinityFree adds an anti-bot check on the first visit and allows only manual uploads.
 - None of the five teacher checkpoints took place, because I started on the deadline day. This is the biggest
   weakness of the process, not of the website.
-- Firefox and Safari were not tested by me directly.
+- Firefox and Safari on iOS were not tested.
 
 ## Next improvement
 

@@ -68,7 +68,8 @@ so I do not present someone else's work as mine. Teammates of the football team 
 
 ## Contact method
 
-The contact section shows my email as a `mailto:` link and my GitHub profile. The contact form validates name,
-email and message in the visitor's language and then opens the visitor's own mail app with a prepared email.
-Nothing is stored or sent by the site itself, so no personal data of visitors is collected, and my phone number
+The contact section shows my email as a `mailto:` link and my GitHub profile. The contact form validates name
+and message in the visitor's language and then opens the visitor's own mail app with a prepared email.
+It has no email field (removed after the manual test, D-05): the reply goes to the address the visitor's mail app
+sends from. Nothing is stored or sent by the site itself, so no personal data of visitors is collected, and my phone number
 and address are never shown.
