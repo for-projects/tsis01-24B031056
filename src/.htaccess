@@ -7,3 +7,13 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 ErrorDocument 404 /404.html
 AddDefaultCharset UTF-8
 Options -Indexes
+
+# Security headers. Wrapped in IfModule so the site still works if the host has no mod_headers.
+# HSTS is deliberately NOT set: the free InfinityFree certificate is renewed by the host, and a lapse
+# under HSTS would lock visitors out of the site until the certificate is fixed.
+<IfModule mod_headers.c>
+  Header set Content-Security-Policy "default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'"
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set X-Frame-Options "DENY"
+</IfModule>
