@@ -1,0 +1,30 @@
+%% Component diagram (Mermaid flowchart used as a component view)
+flowchart LR
+    subgraph Hosting["InfinityFree (HTTPS)"]
+        htaccess[".htaccess<br/>HTTPS redirect, 404, UTF-8"]
+        subgraph Page["index.html"]
+            markup["Semantic markup<br/>header · nav · main · sections · footer<br/>data-section, data-testid hooks"]
+        end
+        css["css/style.css<br/>tokens, light/dark, responsive,<br/>reduced motion"]
+        subgraph JS["JavaScript (no framework)"]
+            dicts["lang/kk.js · ru.js · en.js<br/>content dictionaries<br/>(identical keys)"]
+            i18n["i18n.js<br/>detectLang · apply · renderers · safeLink<br/>API: SiteI18n.t / set / current"]
+            main["main.js<br/>mobile menu · contact form validation · year"]
+        end
+        assets["assets/<br/>avatar.svg · favicon.svg"]
+        e404["404.html"]
+    end
+    storage[("localStorage<br/>site-lang")]
+    mailapp(["Visitor's mail app<br/>mailto:"])
+    github(["GitHub (https)"])
+
+    markup --> css
+    markup --> assets
+    dicts -- "window.I18N" --> i18n
+    i18n -- "fills text into" --> markup
+    i18n <--> storage
+    i18n -- "languagechange event" --> main
+    main -- "SiteI18n.t()" --> i18n
+    main --> mailapp
+    i18n -- "safeLink: https/mailto only" --> github
+    htaccess --> e404

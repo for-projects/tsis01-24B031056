@@ -1,0 +1,28 @@
+%% Sequence diagram: loading the page and switching the language
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant H as index.html
+    participant D as lang/kk.js, ru.js, en.js
+    participant I as i18n.js
+    participant S as localStorage
+    participant M as main.js
+
+    V->>B: open https://<site>/?lang=ru
+    B->>H: GET index.html (HTTPS)
+    H-->>B: structure with data-i18n / data-render hooks
+    B->>D: load dictionaries (defer)
+    D-->>B: window.I18N = { kk, ru, en }
+    B->>I: DOMContentLoaded
+    I->>I: detectLang(): ?lang → localStorage → navigator → kk
+    I->>S: getItem("site-lang") (only if no ?lang)
+    I->>B: apply("ru"): text, attributes, lists, <html lang="ru">, title
+    I->>S: setItem("site-lang", "ru")
+    I->>B: history.replaceState(?lang=ru)
+    I-->>M: event "languagechange"
+    V->>B: click [data-testid=lang-en]
+    B->>I: apply("en")
+    I->>B: re-render all text, <html lang="en">, aria-pressed
+    I->>S: setItem("site-lang", "en")
+    I-->>M: event "languagechange"
+    M->>B: re-translate visible form errors
