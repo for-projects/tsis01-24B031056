@@ -1,0 +1,16 @@
+%% Sitemap: one page with anchored sections + 404 page. Every node is available in kk / ru / en (?lang=).
+flowchart TD
+    root["index.html<br/>?lang=kk | ru | en"]
+    root --> header["Header<br/>brand · nav · KK/RU/EN · menu"]
+    root --> intro["#intro<br/>introduction, CTA buttons"]
+    root --> education["#education<br/>KBTU, IQanat"]
+    root --> subjects["#subjects<br/>5 completed subjects"]
+    root --> activities["#activities<br/>hobbies · achievements · extracurricular"]
+    root --> projects["#projects<br/>EcoCircle KBTU · Pomodoro"]
+    root --> plans["#plans<br/>future plans"]
+    root --> contact["#contact<br/>email · GitHub · form"]
+    root --> privacy["#privacy<br/>privacy statement"]
+    root --> footer["Footer<br/>privacy link · back to top"]
+    projects -. "external, https, new tab" .-> gh["github.com/for-projects/My_projects"]
+    contact -. "mailto:" .-> mail["visitor's mail app"]
+    missing["any unknown URL"] --> e404["404.html<br/>kk + ru + en, link home"]

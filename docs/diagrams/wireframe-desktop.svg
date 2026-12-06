@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1180" font-family="Arial, sans-serif" font-size="14">
+  <title>Low-fidelity wireframe — desktop (1280 px)</title>
+  <style>.b{fill:#fff;stroke:#555;stroke-width:1.5}.f{fill:#e6e6e6;stroke:#555;stroke-width:1.5}.t{fill:#333}.s{fill:#777;font-size:12px}.h{font-weight:bold;font-size:16px;fill:#222}</style>
+  <rect x="0" y="0" width="1000" height="1180" fill="#fafafa"/>
+  <text x="20" y="24" class="h">Desktop wireframe · 1280 px · single page</text>
+  <!-- header -->
+  <rect x="20" y="40" width="960" height="56" class="f"/>
+  <text x="36" y="73" class="t">[Name]</text>
+  <text x="330" y="73" class="t">Education · Subjects · Interests · Projects · Plans · Contact</text>
+  <rect x="820" y="56" width="140" height="26" rx="13" class="b"/><text x="836" y="74" class="t">KK | RU | EN</text>
+  <text x="836" y="110" class="s">sticky header, language always visible</text>
+  <!-- hero -->
+  <rect x="20" y="120" width="960" height="200" class="b"/>
+  <text x="44" y="160" class="s">greeting</text>
+  <rect x="44" y="172" width="380" height="34" class="f"/><text x="54" y="195" class="t">H1: Name</text>
+  <rect x="44" y="216" width="560" height="16" class="f"/><rect x="44" y="240" width="520" height="16" class="f"/>
+  <rect x="44" y="272" width="150" height="34" rx="17" class="f"/><text x="64" y="294" class="t">See projects</text>
+  <rect x="206" y="272" width="130" height="34" rx="17" class="b"/><text x="226" y="294" class="t">Get in touch</text>
+  <circle cx="850" cy="220" r="80" class="f"/><text x="828" y="225" class="t">avatar</text>
+  <!-- education -->
+  <rect x="20" y="340" width="960" height="140" class="b"/>
+  <text x="44" y="370" class="h">Education</text>
+  <line x1="56" y1="386" x2="56" y2="466" stroke="#555"/>
+  <circle cx="56" cy="396" r="6" class="f"/><rect x="76" y="388" width="420" height="14" class="f"/><rect x="76" y="408" width="300" height="12" class="f"/>
+  <circle cx="56" cy="440" r="6" class="f"/><rect x="76" y="432" width="360" height="14" class="f"/><rect x="76" y="452" width="260" height="12" class="f"/>
+  <!-- subjects -->
+  <rect x="20" y="500" width="960" height="190" class="b"/>
+  <text x="44" y="530" class="h">Completed subjects</text>
+  <rect x="44" y="548" width="290" height="120" class="f"/><text x="56" y="572" class="t">card: subject</text>
+  <rect x="355" y="548" width="290" height="120" class="f"/><text x="367" y="572" class="t">card: subject</text>
+  <rect x="666" y="548" width="290" height="120" class="f"/><text x="678" y="572" class="t">card: subject …</text>
+  <!-- activities -->
+  <rect x="20" y="710" width="960" height="130" class="b"/>
+  <text x="44" y="740" class="h">Hobbies, achievements, activities</text>
+  <text x="44" y="770" class="t">Hobbies (tags)</text><text x="364" y="770" class="t">Achievements (list)</text><text x="684" y="770" class="t">Extracurricular (list)</text>
+  <rect x="44" y="782" width="280" height="40" class="f"/><rect x="364" y="782" width="280" height="40" class="f"/><rect x="684" y="782" width="272" height="40" class="f"/>
+  <!-- projects + plans -->
+  <rect x="20" y="860" width="960" height="110" class="b"/>
+  <text x="44" y="890" class="h">Projects</text>
+  <rect x="44" y="902" width="440" height="56" class="f"/><text x="56" y="934" class="t">card: name · stack · text · GitHub ↗</text>
+  <rect x="512" y="902" width="440" height="56" class="f"/><text x="524" y="934" class="t">card: name · stack · text · GitHub ↗</text>
+  <rect x="20" y="985" width="960" height="60" class="b"/><text x="44" y="1020" class="h">Plans</text><text x="140" y="1020" class="t">• bullet list</text>
+  <!-- contact + privacy -->
+  <rect x="20" y="1060" width="960" height="80" class="b"/>
+  <text x="44" y="1088" class="h">Contact</text><text x="140" y="1088" class="t">email · GitHub</text>
+  <text x="44" y="1118" class="t">[Name] [Email] [Message] (Prepare email) — errors under each field</text>
+  <text x="600" y="1118" class="t">Privacy statement below</text>
+  <rect x="20" y="1150" width="960" height="24" class="f"/><text x="36" y="1167" class="s">footer: name · year · Privacy · Back to top</text>
+</svg>
