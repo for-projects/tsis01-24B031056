@@ -49,7 +49,7 @@ Run on 2026-12-06 in Claude Code's built-in browser (Chromium); raw results in
 | After the second and third upload (D-05, D-06): form has only name + message, HTML `Cache-Control: no-cache`, assets with `?v=20261206b` all 200 | PASS |
 | Project links on GitHub (checked by the review agent: HTTP 200) | PASS |
 
-Not yet checked on the hosted site: a real phone and Firefox (see `04_testing.md`, manual test).
+A real Android phone was used in the manual test by another person (`04_testing.md`). Not checked: Firefox and Safari on iOS.
 
 ## Hosting limitations
 

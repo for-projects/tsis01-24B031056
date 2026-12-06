@@ -3,7 +3,7 @@
 ## From first prompt to launch
 
 My first prompt was not a request for code: I sent a screenshot of the assignment and asked the assistant to read the
-course files and explain what had to be done. That turned out to be the most useful step, because the submission guide
+course files and explain what had to be done. That was the most useful step: the guide
 contains rules that are easy to miss — the exact `data-testid` and `data-section` markers, the repository layout, the
 ban on phone numbers and grades, and "report only real tests and real checkpoints". The first generated version, after
 "Иә, бастайық", was a skeleton with `TODO` text but already had the language engine and the grader markers.
@@ -13,8 +13,8 @@ projects were removed because I could not honestly present them as my own, and t
 because the brief forbids it. The agentic review changed more than I expected: the page source had an English title,
 an empty description and empty `alt` text that only JavaScript filled in, the accent colour failed contrast, the menu
 lost keyboard focus, and the header had no Privacy link. Fixing the last one created a new bug: Russian menu words broke
-in the middle at about 800 px. I only found it because I tested an in-between width, which taught me that a fix also
-needs testing.
+in the middle at about 800 px. I only found it because I tested an in-between width: a fix also needs testing. After launch,
+the host's 30-day cache mixed new HTML with old JavaScript and broke the form; versioned file URLs fixed it.
 
 ## What I verified
 
@@ -34,7 +34,7 @@ proposed a refactoring that was too heavy for a two-project site.
 
 - The site needs JavaScript for most text; without it only the Kazakh title and headings and a notice are shown.
 - The contact form depends on the visitor having a mail app; there is no server-side email on the free plan.
-- InfinityFree adds an anti-bot check on the first visit and allows only manual uploads.
+- InfinityFree adds an anti-bot check, caches files for 30 days and allows only manual uploads.
 - None of the five teacher checkpoints took place, because I started on the deadline day. This is the biggest
   weakness of the process, not of the website.
 - Firefox and Safari on iOS were not tested.
