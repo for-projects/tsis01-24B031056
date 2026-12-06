@@ -1,1 +1,40 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,Visitor can switch the language (kk / ru / en) from every main page,high,1
+FR-02,FR,,"Switching language updates all visible text, the page title, the meta description and <html lang>",high,1
+FR-03,FR,,The chosen language is remembered between visits and can be shared with a ?lang= link,medium,1
+FR-04,FR,,"Home section shows a short introduction (name, programme, interests) and the language selector",high,1
+FR-05,FR,,"Education section shows KBTU, the major, the year of study and the previous high school",high,1
+FR-06,FR,,Subjects section lists completed subjects with an accurate description of what was learned,high,1
+FR-07,FR,,"Activities section lists hobbies, achievements and extracurricular activities",high,1
+FR-08,FR,,Projects section shows the student's projects with HTTPS links to their source code,high,1
+FR-09,FR,,Plans section lists future study and career plans,medium,1
+FR-10,FR,,Contact section gives an email and a GitHub link and a contact form with input validation,high,1
+FR-11,FR,,Privacy section states what is and is not published and that no data is collected,high,1
+FR-12,FR,,An unknown URL shows a 404 page in all three languages with a link back home,low,2
+NFR-01,NFR,,Responsiveness: layout works from 375 px to 1920 px wide with no horizontal scrolling at 375 px,high,1
+NFR-02,NFR,,"Usability: every section is reachable in one click or tap from the header; on mobile through a menu button",high,1
+NFR-03,NFR,,"Accessibility: semantic landmarks, alt text on every image, labelled form fields, visible focus, skip link, keyboard operation, reduced-motion support",high,2
+NFR-04,NFR,,"Privacy: no phone number, home address, grades, documents or private photos; no cookies or analytics",high,1
+NFR-05,NFR,,"Security: site served only over HTTPS, no http:// assets, no secrets in the repository, only https: and mailto: links rendered, no third-party scripts",high,2
+NFR-06,NFR,,Performance: no external fonts or frameworks; whole page under 100 KB; loads in under 2 s on a mobile connection,medium,2
+NFR-07,NFR,,Maintainability: all text kept in one dictionary per language with identical keys; no build step; conventions documented in AGENTS.md,medium,1
+NFR-08,NFR,,"Compatibility: works in current Chrome, Edge and Firefox on desktop and in Chrome on Android / Safari on iOS",medium,2
+US-01,US,FR-01,As a Russian-speaking visitor I want to switch the site to Russian so that I can read everything in my language,high,1
+US-02,US,FR-03,As a returning visitor I want the site to remember my language so that I do not have to choose it again,medium,1
+US-03,US,FR-05,As a teacher I want to see my student's education and completed subjects so that I understand their background,high,1
+US-04,US,FR-08,As a possible teammate I want to see the student's projects with links to the code so that I can judge their skills,high,1
+US-05,US,FR-10,As a visitor I want to contact the student without seeing their private data and be told clearly if I filled the form wrong,high,1
+US-06,US,NFR-01,As a mobile visitor I want to read and navigate the site on my phone without horizontal scrolling,high,1
+US-07,US,NFR-03,As a keyboard or screen-reader user I want to reach all content and controls so that the site is usable without a mouse,medium,2
+AC-01,AC,US-01,"Given the home page in Kazakh, When I select RU, Then all text is Russian and <html lang> is ru",high,1
+AC-02,AC,US-01,"Given any section, When I select EN, Then navigation, buttons, form labels and the page title are in English",high,1
+AC-03,AC,US-02,"Given I selected RU earlier, When I reload the page, Then it opens in Russian",medium,1
+AC-04,AC,US-02,"Given a link ending in ?lang=en, When I open it, Then the page is shown in English",medium,1
+AC-05,AC,US-03,"Given the home page, When I click Education in the menu, Then I see KBTU, the major, the year of study and the previous high school",high,1
+AC-06,AC,US-03,"Given the Subjects section, When it is shown in any language, Then at least 5 subjects each have a description in that language",high,1
+AC-07,AC,US-04,"Given the Projects section, When I click a project link, Then its GitHub page opens over HTTPS in a new tab",high,1
+AC-08,AC,US-05,"Given an empty contact form, When I submit it, Then every field shows an error in the current language and focus moves to the first invalid field",high,1
+AC-09,AC,US-05,"Given a correctly filled form, When I submit it, Then my mail app opens with a prepared email, and no phone number appears anywhere on the site",high,1
+AC-10,AC,US-06,"Given a 375 px wide screen, When I open the menu and choose a section, Then the section is shown, the menu closes and there is no horizontal scrolling",high,1
+AC-11,AC,US-07,"Given keyboard-only use, When I press Tab from the top of the page, Then the skip link appears first and every control is reachable with a visible focus",medium,2
+AC-12,AC,US-07,"Given any image on the site, When it is shown in any language, Then it has non-empty alt text in that language",medium,2
