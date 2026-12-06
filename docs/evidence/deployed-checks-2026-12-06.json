@@ -1,0 +1,18 @@
+{
+  "environment": "https://infoaboutme.kesug.com, Claude Code built-in browser (Chromium), 2026-12-06",
+  "results": [
+    {"id": "proto", "result": "PASS", "actual": "https://infoaboutme.kesug.com/?lang=en"},
+    {"id": "resources", "result": "PASS", "actual": "/css/style.css:200 /js/lang/kk.js:200 /js/lang/ru.js:200 /js/lang/en.js:200 /assets/avatar.svg:200 /js/i18n.js:200 /js/main.js:200"},
+    {"id": "load", "result": "PASS", "actual": "transfer=3058B (HTML), domContentLoaded=881ms, load=884ms"},
+    {"id": "langs", "result": "PASS", "actual": "kk: lang=kk title=\"Болатхан Лесбай — ҚБТУ студент…\" | ru: lang=ru title=\"Болатхан Лесбай — студент КБТУ…\" | en: lang=en title=\"Bolatkhan Lesbay — KBTU studen…\"; no TODO"},
+    {"id": "kkChars", "result": "PASS", "actual": "Kazakh letters rendered: ііұғөәҚңғң; document.characterSet=UTF-8"},
+    {"id": "markers", "result": "PASS", "actual": "8 data-section, 4 data-testid"},
+    {"id": "nohttp", "result": "PASS", "actual": "25 URLs, none http://"},
+    {"id": "images", "result": "PASS", "actual": "/assets/avatar.svg loaded (naturalWidth 150), alt present"},
+    {"id": "headers", "result": "PASS", "actual": "content-security-policy=default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none' ; x-content-type-options=nosniff ; referrer-policy=strict-origin-when-cross-origin ; x-frame-options=DENY ; content-type=text/html; charset=UTF-8"},
+    {"id": "404", "result": "PASS", "actual": "/no-such-page-xyz → status 404 with the custom trilingual page"},
+    {"id": "redirect", "result": "PASS", "actual": "http://infoaboutme.kesug.com/?lang=ru → ended on https://infoaboutme.kesug.com/?lang=ru"},
+    {"id": "console", "result": "PASS", "actual": "only console error = the deliberate /no-such-page-xyz 404; no CSP violations"},
+    {"id": "mobile", "result": "PASS", "actual": "375x812: scrollWidth=375, menu aria-expanded=true, ru→en switch works"}
+  ]
+}
