@@ -1,0 +1,27 @@
+{
+  "environment": "Local python http.server on http://localhost:8765, Claude Code built-in browser (Chromium), 2026-12-06",
+  "script": "In-page JavaScript checks run through the browser tool; source kept in docs/04_testing.md",
+  "run_1": [
+    {"id": "T-01", "result": "PASS", "actual": "lang=ru; nav=\"Образование Предметы Интересы Проекты Планы Контакты Конфиденциальность\""},
+    {"id": "T-02", "result": "PASS", "actual": "title=\"Bolatkhan Lesbay — KBTU student, C++ and competitive programming\"; label=\"Your name\""},
+    {"id": "T-03", "result": "PASS", "actual": "localStorage=ru; url=?lang=ru"},
+    {"id": "T-05", "result": "PASS", "actual": "education items: 2"},
+    {"id": "T-06", "result": "PASS", "actual": "kk:5 ru:5 en:5"},
+    {"id": "T-07", "result": "PASS", "actual": "https://github.com/for-projects/My_projects/tree/main/eco_circle | https://github.com/for-projects/My_projects/tree/main/Pomodora"},
+    {"id": "T-08", "result": "PASS", "actual": "errors=3/3, focus=cf-name"},
+    {"id": "T-09", "result": "PASS", "actual": "no phone-like number in kk/ru/en DOM"},
+    {"id": "T-12", "result": "PASS", "actual": "kk:true ru:true en:true"},
+    {"id": "T-13", "result": "PASS", "actual": "25 URLs, http:// count=0"},
+    {"id": "T-14", "result": "PASS", "actual": "charset=utf-8; viewport=true; title length=64"},
+    {"id": "T-15", "result": "PASS", "actual": "sections 8/8, testids 4/4"},
+    {"id": "T-16", "result": "PASS", "actual": "in-page anchors=13, broken=0"},
+    {"id": "T-17", "result": "FAIL", "actual": "error=\"The message is too long for your mail ap…\" — test expected Kazakh text but the page was in English (defect in the test script, not the site)"}
+  ],
+  "run_2": [
+    {"id": "T-17", "result": "PASS", "actual": "page in kk: error=\"Хабарлама тым ұзын, пошта бағдарламасы оны қабылдамауы мүмкін…\", no navigation to mailto"},
+    {"id": "T-04", "result": "PASS", "actual": "stored=kk, opened ?lang=en → html lang=en, h2=Education"},
+    {"id": "T-03b", "result": "PASS", "actual": "stored=ru, opened / without parameter → html lang=ru, url ?lang=ru"},
+    {"id": "T-11", "result": "PASS", "actual": "Tab 1 → skip link (outline solid); +11 Tabs → lang-en button (outline solid); Enter → html lang=en"},
+    {"id": "T-10", "result": "PASS", "actual": "375x812: menu aria-expanded=true, tap Проекты → menu closed, #projects at top, scrollWidth=375"}
+  ]
+}
