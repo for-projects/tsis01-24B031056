@@ -20,7 +20,13 @@
       toggle.setAttribute('aria-expanded', String(open));
     });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) close(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    document.addEventListener('keydown', function (e) {
+      // Return focus to the toggle so it is not lost on a link that just became hidden.
+      if (e.key === 'Escape' && nav.classList.contains('open')) { close(); toggle.focus(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (nav.classList.contains('open') && !nav.contains(e.target) && !toggle.contains(e.target)) close();
+    });
   }
 
   function setupForm() {
