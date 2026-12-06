@@ -1,7 +1,7 @@
 # Testing, security and quality
 
 All tests with steps, expected/actual results and evidence are in [`tests.csv`](tests.csv). Every acceptance criterion
-AC-01…AC-12 from `requirements.csv` has at least one test. Status on 2026-12-06: **26 tests executed (19 local, 6 on the hosted HTTPS site, 1 manual by another person), 26 PASS**
+AC-01…AC-12 from `requirements.csv` has at least one test. Status on 2026-12-06: **28 tests executed (20 local, 7 on the hosted HTTPS site, 1 manual by another person), 28 PASS**
 (one test, T-17, failed on its first run because of a mistake in the test itself; see Defects).
 
 Not tested yet: Firefox, and Safari on iOS (the manual test used an Android phone).
@@ -66,6 +66,7 @@ Screenshots of the test (without their email address) are in `docs/evidence/manu
 | D-01 | my test at 800 px (T-18) | After adding Privacy to the header (R-02), Russian nav words broke in the middle ("Образован-ие") between 860 and ~1100 px | Switch to the menu button below 1100 px; `white-space: nowrap` on nav links | `defect-d01-nav-wrap-800px.jpg` → `t18-d01-fixed-800px.jpg` |
 | D-02 | test run 1 (T-17) | The test expected Kazakh text while the page was in English — the defect was in the test, not the site | Test now switches to Kazakh first; run 2 PASS | `automated-local-2026-12-06.json` |
 | D-03 | agentic review | Missing title/alt/meta before JS, low contrast, focus loss, missing Privacy link, unchecked mailto length | Fixed as R-01…R-09 | `05_ai_review.md` |
+| D-06 | my check of the hosted site after re-upload (T-27, T-28) | The host caches HTML and JS for 30 days; new HTML with an old cached `main.js` threw a TypeError and the form put its fields into the URL | Versioned asset URLs (`?v=`), `Cache-Control: no-cache` for HTML, `mailto:` fallback action on the form | `evidence/defect-d06-cache.md`, `ai/exchange-07.md` |
 | D-05 | manual test (T-25) | The Email field accepted an unverifiable address; the real sender is the mail-app account | Field removed; name + message only (T-26) | `ai/exchange-06.md` |
 | D-04 | my own reading | First design doc claimed the wireframes came before the prototype | Corrected to an honest statement | `03_design.md`, `ai/exchange-03.md` |
 
@@ -82,7 +83,7 @@ Screenshots of the test (without their email address) are in `docs/evidence/manu
 - **Secrets:** the site needs no keys or passwords. The repository was searched for the phone number and for words like
   `password`, `token`, `api_key`, `secret` with `git grep` (only hit: the CSS comment "Design tokens"), and the whole git history for the phone number (0 hits). Hosting and GitHub passwords are typed by me only and never stored in files.
 - **Authentication:** none (`has_auth: false`); there is no restricted content.
-- **Graceful failure:** unknown URLs → trilingual `404.html`; blocked `localStorage` → `try/catch` fallback; no
+- **Graceful failure:** if the form script fails, the form's own `mailto:` action opens the mail app instead of putting data in the URL (D-06); unknown URLs → trilingual `404.html`; blocked `localStorage` → `try/catch` fallback; no
   JavaScript → Kazakh title/headings from the HTML plus a trilingual `<noscript>` notice; missing email → translated
   "not available" message; over-long message → translated error instead of a broken mailto.
 - **Backup:** the full source and history are on GitHub; the release is tagged `v1.0`; the hosted files are a copy of `src/`.

@@ -46,6 +46,7 @@ Run on 2026-12-06 in Claude Code's built-in browser (Chromium); raw results in
 | Unknown path returns status 404 with the custom trilingual page | PASS |
 | 375 px: no horizontal scroll, menu opens, language switch works | PASS |
 | Console: no errors except the deliberate 404 request; no CSP violations | PASS |
+| After the second and third upload (D-05, D-06): form has only name + message, HTML `Cache-Control: no-cache`, assets with `?v=20261206b` all 200 | PASS |
 | Project links on GitHub (checked by the review agent: HTTP 200) | PASS |
 
 Not yet checked on the hosted site: a real phone and Firefox (see `04_testing.md`, manual test).
@@ -60,4 +61,8 @@ Not yet checked on the hosted site: a real phone and Firefox (see `04_testing.md
 - **No outgoing email** on the free plan — the contact form therefore opens the visitor's own mail app (design decision D-03).
 - **No custom SSL** for free subdomains — the shared certificate is managed by InfinityFree, which is why HSTS is not used (R-09).
 - **Free-plan limits:** daily hit limits and possible suspension for inactivity or abuse; the GitHub repository is the backup.
+- **30-day browser cache:** InfinityFree sends `Cache-Control: max-age=2592000` for every file. This caused defect D-06;
+  now HTML is sent with `no-cache` (our `.htaccess`, verified on the host) and CSS/JS/SVG use versioned URLs (`?v=`).
+  Browsers that cached the HTML before this fix (only my test browser and the tester's phone) can still show the old
+  page until a hard refresh.
 - **Manual upload:** File Manager, no automatic deployment from GitHub, so after each change `src/` must be uploaded again.
