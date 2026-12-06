@@ -81,7 +81,7 @@ window.I18N.ru = {
     achievements: [
       'Несколько призовых мест на республиканских олимпиадах по математике',
       'Международная олимпиада STEM GO — серебряная медаль',
-      'Спорт: кубок «Лучший вратарь» — дважды'
+      'Футбол: кубок «Лучший вратарь» — дважды'
     ],
     extra: [
       'Сейчас я не состою в университетских кружках и клубах. Свободное время трачу на решение задач по спортивному программированию.'
@@ -103,13 +103,6 @@ window.I18N.ru = {
         text: 'Таймер фокуса с режимами «помидор», короткий и длинный перерыв. Настройки времени сохраняются в localStorage, по окончании этапа звучит сигнал.',
         url: 'https://github.com/for-projects/My_projects/tree/main/Pomodora',
         urlLabel: 'Смотреть на GitHub'
-      },
-      {
-        name: 'Анимированные часы',
-        stack: 'Pug · Stylus · JavaScript',
-        text: 'Цифровые часы, в которых цифры прокручиваются полосами, — мой первый веб-проект, на нём я учился работать с DOM и CSS-анимациями.',
-        url: 'https://github.com/for-projects/My_projects/tree/main/First_project(clock)',
-        urlLabel: 'Смотреть на GitHub'
       }
     ]
   },
@@ -124,8 +117,9 @@ window.I18N.ru = {
   contact: {
     title: 'Контакты',
     intro: 'Можно написать о проектах, олимпиадном программировании или совместной работе.',
-    email: '',
+    email: 'lesbaybolatkhan@gmail.com',
     links: [
+      { label: 'lesbaybolatkhan@gmail.com', url: 'mailto:lesbaybolatkhan@gmail.com' },
       { label: 'GitHub: for-projects', url: 'https://github.com/for-projects' }
     ]
   },

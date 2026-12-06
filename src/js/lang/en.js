@@ -81,7 +81,7 @@ window.I18N.en = {
     achievements: [
       'Several prize places at national mathematics olympiads in Kazakhstan',
       'STEM GO international olympiad — silver medal',
-      'Sport: “Best Goalkeeper” cup — twice'
+      'Football: “Best Goalkeeper” cup — twice'
     ],
     extra: [
       'I am not a member of university clubs at the moment. I spend my free time solving competitive programming problems.'
@@ -103,13 +103,6 @@ window.I18N.en = {
         text: 'A focus timer with pomodoro, short-break and long-break modes. Durations are saved in localStorage and a sound plays when a stage ends.',
         url: 'https://github.com/for-projects/My_projects/tree/main/Pomodora',
         urlLabel: 'View on GitHub'
-      },
-      {
-        name: 'Animated clock',
-        stack: 'Pug · Stylus · JavaScript',
-        text: 'A digital clock whose digits scroll on strips — my first web project, where I learned to work with the DOM and CSS animations.',
-        url: 'https://github.com/for-projects/My_projects/tree/main/First_project(clock)',
-        urlLabel: 'View on GitHub'
       }
     ]
   },
@@ -124,8 +117,9 @@ window.I18N.en = {
   contact: {
     title: 'Contact',
     intro: 'Feel free to write about projects, competitive programming or working together.',
-    email: '',
+    email: 'lesbaybolatkhan@gmail.com',
     links: [
+      { label: 'lesbaybolatkhan@gmail.com', url: 'mailto:lesbaybolatkhan@gmail.com' },
       { label: 'GitHub: for-projects', url: 'https://github.com/for-projects' }
     ]
   },

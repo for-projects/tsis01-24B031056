@@ -81,7 +81,7 @@ window.I18N.kk = {
     achievements: [
       'Математикадан республикалық олимпиадалардағы бірнеше жүлделі орын',
       'STEM GO халықаралық олимпиадасы — күміс медаль',
-      'Спорт: «Үздік қақпашы» кубогы — екі рет'
+      'Футбол: «Үздік қақпашы» кубогы — екі рет'
     ],
     extra: [
       'Қазір университеттің үйірмелері мен клубтарына қатыспаймын. Бос уақытымды спорттық бағдарламалау есептерін шешуге арнаймын.'
@@ -103,13 +103,6 @@ window.I18N.kk = {
         text: 'Pomodoro, қысқа және ұзақ үзіліс режимдері бар фокус таймері. Уақыт параметрлері localStorage-та сақталады, кезең аяқталғанда дыбыстық белгі береді.',
         url: 'https://github.com/for-projects/My_projects/tree/main/Pomodora',
         urlLabel: 'GitHub-та көру'
-      },
-      {
-        name: 'Анимацияланған сағат',
-        stack: 'Pug · Stylus · JavaScript',
-        text: 'Цифрлары жолақтармен жылжитын сандық сағат — менің алғашқы веб-жобам, онда DOM-мен және CSS анимацияларымен жұмыс істеуді үйрендім.',
-        url: 'https://github.com/for-projects/My_projects/tree/main/First_project(clock)',
-        urlLabel: 'GitHub-та көру'
       }
     ]
   },
@@ -124,8 +117,9 @@ window.I18N.kk = {
   contact: {
     title: 'Байланыс',
     intro: 'Жобалар, олимпиадалық бағдарламалау немесе бірлескен жұмыс туралы жазуға болады.',
-    email: '',
+    email: 'lesbaybolatkhan@gmail.com',
     links: [
+      { label: 'lesbaybolatkhan@gmail.com', url: 'mailto:lesbaybolatkhan@gmail.com' },
       { label: 'GitHub: for-projects', url: 'https://github.com/for-projects' }
     ]
   },
