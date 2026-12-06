@@ -76,6 +76,9 @@ documents (commit "Record manual test by another person and the form refactoring
   the assistant noticed the leftover `form.elements.email` reference with `grep` and fixed it with an exact edit.
 - The assistant's first wording in `04_testing.md` invented a reason ("he did not agree to appear on the site") and
   assumed the tester's pronouns; both were corrected to neutral, factual wording before committing.
+- The response says the tester's name was not written into the repository. That is only half true: the first name
+  they typed into the form is visible in screenshot 5 and in the prompt description above; only their email address
+  is left out. `04_testing.md` was corrected to say exactly this.
 - The pasted screenshots were not saved to disk, so I have to add them to `docs/evidence/manual-test/` myself.
 
 ## Changes made
