@@ -1,0 +1,9 @@
+# Force HTTPS (InfinityFree terminates TLS at a proxy, so both checks are needed to avoid a redirect loop)
+RewriteEngine On
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
+Options -Indexes
