@@ -12,6 +12,7 @@
   var DEFAULT_LANG = 'kk';
   var STORAGE_KEY = 'site-lang';
   var dicts = window.I18N || {};
+  var currentDict = {};
 
   function get(obj, path) {
     return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, obj);
@@ -29,7 +30,12 @@
     if (!/^(https:\/\/|mailto:)/.test(href || '')) return el('span', null, label);
     var a = el('a', null, label);
     a.href = href;
-    if (href.indexOf('https://') === 0) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+    if (href.indexOf('https://') === 0) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      // Tell screen-reader users that the link opens a new tab.
+      a.appendChild(el('span', 'visually-hidden', ' ' + (get(currentDict, 'ui.newTab') || '')));
+    }
     return a;
   }
 
@@ -86,6 +92,7 @@
   function apply(lang) {
     var dict = dicts[lang] || dicts[DEFAULT_LANG];
     if (!dict) return;
+    currentDict = dict;
 
     document.documentElement.lang = lang;
 
