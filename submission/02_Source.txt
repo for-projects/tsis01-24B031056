@@ -1,2 +1,3 @@
-Repository: https://github.com/
-Vibe platform project: https://
+Repository: https://github.com/for-projects/tsis01-24B031056
+Vibe platform project: https://github.com/for-projects/tsis01-24B031056 (Claude Code works locally in the repository; the repository and ai/exchange-*.md are the project record)
+Vibe platform: Claude Code (Claude desktop app), model Claude Opus 5.5

@@ -9,8 +9,8 @@
 
 ## Links
 
-- Website: https:// (InfinityFree subdomain — added after deployment)
-- Repository: https://github.com/ (added after the GitHub repository is created)
+- Website: https://infoaboutme.kesug.com (InfinityFree free subdomain)
+- Repository: https://github.com/for-projects/tsis01-24B031056
 - Vibe-coding platform: Claude Code (Claude desktop app), model Claude Opus 5.5
 
 ## Scope
