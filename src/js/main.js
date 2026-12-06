@@ -3,6 +3,7 @@
   'use strict';
 
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var MAILTO_LIMIT = 1900;
 
   function t(key) { return (window.SiteI18n && window.SiteI18n.t(key)) || key; }
 
@@ -76,8 +77,16 @@
       var body = encodeURIComponent(
         form.elements.message.value.trim() + '\n\n' + form.elements.name.value.trim() +
         ' <' + form.elements.email.value.trim() + '>');
-      window.location.href = 'mailto:' + to + '?subject=' + subject + '&body=' + body;
-      status.textContent = t('form.sent');
+      var url = 'mailto:' + to + '?subject=' + subject + '&body=' + body;
+      // Some mail handlers cut or reject very long mailto: URLs (Cyrillic text is ~6x longer when encoded).
+      if (url.length > MAILTO_LIMIT) {
+        showError('message', 'form.errors.tooLong');
+        form.elements.message.focus();
+        status.textContent = '';
+        return;
+      }
+      window.location.href = url;
+      status.textContent = t('form.sent') + ' ' + to;
     });
 
     // Re-translate visible error messages when the language changes.

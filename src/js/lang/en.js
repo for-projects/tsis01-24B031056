@@ -9,7 +9,8 @@ window.I18N.en = {
     navLabel: 'Main menu',
     langLabel: 'Choose language',
     menu: 'Menu',
-    toTop: 'Back to top'
+    toTop: 'Back to top',
+    newTab: '(opens in a new tab)'
   },
   nav: {
     education: 'Education',
@@ -130,13 +131,14 @@ window.I18N.en = {
     submit: 'Prepare email',
     note: 'The form stores nothing: the button opens a ready email in your own mail app.',
     subject: 'Message from the website',
-    sent: 'Your mail app has been opened. Send the email from there.',
+    sent: 'Your mail app should open now. If it did not, write to:',
     errors: {
       name: 'Please enter your name (at least 2 characters).',
       email: 'Please enter a valid email, for example name@example.com.',
       message: 'The message must be at least 10 characters long.',
       summary: 'The form cannot be sent: please correct the marked fields.',
-      unavailable: 'A contact address has not been added yet.'
+      unavailable: 'A contact address has not been added yet.',
+      tooLong: 'The message is too long for your mail app to accept. Please shorten it or write to the email directly.'
     }
   },
   privacy: {
