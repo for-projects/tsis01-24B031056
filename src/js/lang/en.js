@@ -126,7 +126,6 @@ window.I18N.en = {
   },
   form: {
     name: 'Your name',
-    email: 'Email',
     message: 'Message',
     submit: 'Prepare email',
     note: 'The form stores nothing: the button opens a ready email in your own mail app.',
@@ -134,7 +133,6 @@ window.I18N.en = {
     sent: 'Your mail app should open now. If it did not, write to:',
     errors: {
       name: 'Please enter your name (at least 2 characters).',
-      email: 'Please enter a valid email, for example name@example.com.',
       message: 'The message must be at least 10 characters long.',
       summary: 'The form cannot be sent: please correct the marked fields.',
       unavailable: 'A contact address has not been added yet.',

@@ -37,7 +37,6 @@
 
     var checks = {
       name: function (v) { return v.length >= 2 ? '' : 'form.errors.name'; },
-      email: function (v) { return EMAIL_RE.test(v) ? '' : 'form.errors.email'; },
       message: function (v) { return v.length >= 10 ? '' : 'form.errors.message'; }
     };
     var errorKeys = {};
@@ -73,10 +72,10 @@
       var to = t('contact.email');
       if (!/^[^\s@]+@[^\s@]+$/.test(to)) { status.textContent = t('form.errors.unavailable'); return; }
       // No server-side mail on the free host: the form prepares a message in the visitor's own mail app.
-      var subject = encodeURIComponent(t('form.subject') + ' — ' + form.elements.name.value.trim());
-      var body = encodeURIComponent(
-        form.elements.message.value.trim() + '\n\n' + form.elements.name.value.trim() +
-        ' <' + form.elements.email.value.trim() + '>');
+      // There is no email field: the mail app sends from the visitor's real address, and that is where I reply.
+      var name = form.elements.name.value.trim();
+      var subject = encodeURIComponent(t('form.subject') + ' — ' + name);
+      var body = encodeURIComponent(form.elements.message.value.trim() + '\n\n' + name);
       var url = 'mailto:' + to + '?subject=' + subject + '&body=' + body;
       // Some mail handlers cut or reject very long mailto: URLs (Cyrillic text is ~6x longer when encoded).
       if (url.length > MAILTO_LIMIT) {
