@@ -6,14 +6,14 @@
   <title data-i18n="meta.title">Болатхан Лесбай — ҚБТУ студенті, C++ және спорттық бағдарламалау</title>
   <meta name="description" data-i18n-attr="content:meta.description" content="Болатхан Лесбайдың жеке сайты: ҚБТУ-дағы білімі, өткен пәндері, жобалары, жетістіктері және болашақ жоспарлары.">
   <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/favicon.svg?v=20261206b" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=20261206b">
   <!-- Content dictionaries first, then the engine that renders them. -->
-  <script src="js/lang/kk.js" defer></script>
-  <script src="js/lang/ru.js" defer></script>
-  <script src="js/lang/en.js" defer></script>
-  <script src="js/i18n.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <script src="js/lang/kk.js?v=20261206b" defer></script>
+  <script src="js/lang/ru.js?v=20261206b" defer></script>
+  <script src="js/lang/en.js?v=20261206b" defer></script>
+  <script src="js/i18n.js?v=20261206b" defer></script>
+  <script src="js/main.js?v=20261206b" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="ui.skip">Негізгі мазмұнға өту</a>
@@ -66,7 +66,7 @@
             <a class="btn" href="#contact" data-i18n="intro.ctaContact">Хабарласу</a>
           </div>
         </div>
-        <img class="hero-avatar" src="assets/avatar.svg" width="220" height="220"
+        <img class="hero-avatar" src="assets/avatar.svg?v=20261206b" width="220" height="220"
              data-i18n-attr="alt:intro.avatarAlt" alt="Көк-күлгін фондағы «LB» инициалдары">
       </div>
     </section>
@@ -126,7 +126,7 @@
         <p data-i18n="contact.intro">Жобалар, олимпиадалық бағдарламалау немесе бірлескен жұмыс туралы жазуға болады.</p>
         <ul class="link-list" data-render="contact.links"></ul>
 
-        <form class="contact-form" id="contact-form" novalidate>
+        <form class="contact-form" id="contact-form" action="mailto:lesbaybolatkhan@gmail.com" method="post" enctype="text/plain" novalidate>
           <div class="field">
             <label for="cf-name" data-i18n="form.name">Атыңыз</label>
             <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="80" required

@@ -15,6 +15,8 @@ Out of scope: login, database, server-side mail, analytics, third-party trackers
   `node -e "global.window={};['kk','ru','en'].forEach(l=>require('./src/js/lang/'+l+'.js'));"` then compare keys.
 - Syntax check: `node --check src/js/i18n.js && node --check src/js/main.js`
 - Deploy: upload the contents of `src/` (including `.htaccess`) to `htdocs/` in the InfinityFree File Manager.
+- Before every upload, change the `?v=` value on all CSS/JS/SVG links in `src/index.html` (and `404.html`):
+  the host caches these files for 30 days, so an unchanged URL would serve the old file next to the new HTML.
 - Release: `git tag v1.0 && git push origin v1.0`; SHA for the form: `git rev-parse v1.0`.
 
 ## Conventions

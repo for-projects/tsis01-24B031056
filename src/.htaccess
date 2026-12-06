@@ -12,8 +12,14 @@ Options -Indexes
 # HSTS is deliberately NOT set: the free InfinityFree certificate is renewed by the host, and a lapse
 # under HSTS would lock visitors out of the site until the certificate is fixed.
 <IfModule mod_headers.c>
-  Header set Content-Security-Policy "default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'; object-src 'none'"
+  Header set Content-Security-Policy "default-src 'self'; img-src 'self'; style-src 'self'; script-src 'self'; form-action 'self' mailto:; base-uri 'self'; frame-ancestors 'none'; object-src 'none'"
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   Header set X-Frame-Options "DENY"
+  # The host sends "max-age=2592000" (30 days) for everything. HTML must be revalidated on every visit so a new
+  # release is seen at once; CSS/JS/SVG keep the long cache because index.html requests them with ?v=<release>.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+    Header unset Expires
+  </FilesMatch>
 </IfModule>
